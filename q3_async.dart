@@ -12,29 +12,27 @@ Future<Map<String, dynamic>> fetchOrder(int orderId) async {
   };
 }
 
-Future<String> trackOrder() async {
-  return Future.delayed(Duration(seconds: 1), () => 'รับออเดอร์แล้ว');
-}
-Future<String> trackOrder1() async {
-  return Future.delayed(Duration(seconds: 1), () => 'กําลังจัดทํา');
-}
-
-Future<String> trackOrder2() async {
-  return Future.delayed(Duration(seconds: 1), () => 'จัดทําเสร็จแล้ว');
+Stream<String> trackOrderStream() async* {
+  await Future.delayed(Duration(seconds: 1));
+  yield 'รับออเดอร์แล้ว';
+  await Future.delayed(Duration(seconds: 1));
+  yield 'กําลังจัดทํา';
+  await Future.delayed(Duration(seconds: 1));
+  yield 'จัดทําเสร็จแล้ว';
 }
 
 Future<void> main() async {
   try {
     var profile = await fetchOrder(1);
 
-    print("เริ่มโหลดข้อมูล");
-    print(profile);
+    print("เริ่มโหลดข้อมูล. . .");
+    print("ได้รับข้อมูลออร์เดอร์: $profile");
   } catch (e) {
     print("เกิดข้อผิดพลาด:$e");
   } finally {
     print("จบรายการ");
   }
-    print('---');
+    print('---------------');
 
   try {
     var profile = await fetchOrder(-1);
@@ -45,14 +43,11 @@ Future<void> main() async {
   } finally {
     print("จบรายการ");
   }
-    print('---'); 
-  String order1 = await trackOrder();
-  String order2 = await trackOrder1();
-  String order3 = await trackOrder2();
+    print('---------------'); 
 
-  print('สถานะ: $order1');
-  print('สถานะ: $order2');
-  print('สถานะ: $order3');
+  await for (var order in trackOrderStream()) {
+    print('สถานะ: $order');
+  }
   print("ติดตามสถานะเสร็จสิ้น");
 
 }
