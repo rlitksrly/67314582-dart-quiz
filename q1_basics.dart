@@ -1,6 +1,11 @@
-
-void main() {
   const double vatRate = 0.07;
+
+  double calcTotal {
+    required int price;
+    required int qty;
+  double discount;
+  double vatRate = 0.07;
+void main() {
   String shopName = "Dart Cafe";
 
   print('ร้าน: $shopName');
